@@ -27,8 +27,12 @@
         html { scroll-behavior: smooth; }
         body { font-family: Arial, Helvetica, sans-serif; }
         .container-site { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
-        .section-title:after { content:""; display:block; width:34px; height:3px; margin:9px auto 0; background:#222222; border-radius:99px; }
-        .hero-bg { background: linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.65) 48%,rgba(0,0,0,.05) 100%), url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=85') center/cover; }
+        .section-title::after { content:""; display:block; width:34px; height:3px; margin:9px auto 0; background:#222222; border-radius:99px; }
+        .hero-bg {
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .65) 48%, rgba(0, 0, 0, .05) 100%),
+                url("{{ asset('images/halamanutama.png') }}") center / cover no-repeat;
+        }
         .promo-bg { background: linear-gradient(105deg,#111 0%,#17191d 58%,#272b32 100%); }
         .swatch-1 { background: linear-gradient(110deg, #d9d9d9, #333 85%); }
         .swatch-2 { background: linear-gradient(110deg, #efefef, #333 85%); }
@@ -43,8 +47,13 @@
         .mobile-menu.open { display:block; }
     </style>
 </head>
-<body class="bg-white text-ink antialiased">
+<body class="bg-gray-100 text-ink antialiased">
     @php
+        $heroSlides = [
+            ['src' => asset('images/halamanutama.png'), 'alt' => 'Slide 1 Magna Basic'],
+            ['src' => asset('images/halamanutama2.png'), 'alt' => 'Slide 2 Kaos Polos'],
+            ['src' => asset('images/halamanutama.png'), 'alt' => 'Slide 3 Oversize'],
+        ];
         $categories = [
             ['Regular T-Shirt','Kaos Polos','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85'],
             ['Boxy T-Shirt','Kaos Polos','https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=85'],
@@ -77,56 +86,84 @@
         $swatches = ['swatch-1', 'swatch-2', 'swatch-3', 'swatch-4'];
     @endphp
 
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
-    <div class="container-site flex h-[68px] items-center justify-between gap-5">
-        <a href="#" class="flex shrink-0 items-center gap-2">
-            <span class="grid h-10 w-10 place-items-center rounded-xl bg-windofa text-white text-xl font-black">W</span>
-            <span class="leading-tight"><strong class="block text-lg tracking-tight">MAGNA</strong><small class="text-[9px] tracking-[.28em] text-gray-500">BASIC</small></span>
-        </a>
-        <nav class="hidden lg:flex items-center gap-5 text-[12px] font-bold">
-            <a class="nav-link" href="#produk">Regular T-Shirt</a>
-            <a class="nav-link" href="#produk">Boxy T-Shirt</a>
-            <a class="nav-link" href="#sablon-manual">Oversize T-Shirt</a>
-            <a class="nav-link" href="#digital">Polo Shirt</a>
-            <a class="nav-link" href="#kategori">Kategori</a>
-            <a class="nav-link" href="#tentang">Tentang Kami</a>
-        </nav>
-        <div class="hidden md:flex items-center gap-3 text-xs">
-            <a href="#kontak" class="text-[#25D366] hover:opacity-80 transition-opacity" aria-label="WhatsApp">
-                <svg class="h-8 w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                </svg>
+    <header class="sticky top-0 z-50 border-b border-gray-200 bg-gray-100/95 backdrop-blur">
+        <div class="container-site flex h-[68px] items-center justify-between gap-5">
+            <a href="#" class="flex w-28 shrink-0 items-center overflow-visible">
+                <img
+                    src="{{ asset('images/MAGNA_BASIC_Logo_Transparan_1500.png') }}"
+                    alt="MAGNA BASIC"
+                    class="h-12 w-auto origin-left contrast-200 invert object-contain"
+                />
             </a>
+            <nav class="hidden lg:flex items-center gap-5 text-[12px] font-bold">
+                <a class="nav-link" href="#produk">Classic Regular</a>
+                <a class="nav-link" href="#produk">Streetwear</a>
+                <a class="nav-link" href="#sablon-manual">Smart Casual</a>
+                <a class="nav-link" href="#digital">Populer</a>
+                <a class="nav-link" href="#tentang">Tentang Kami</a>
+            </nav>
+            <div class="hidden md:flex items-center gap-3 text-xs">
+                <a href="#kontak" class="text-[#25D366] hover:opacity-80 transition-opacity" aria-label="WhatsApp">
+                    <svg class="h-8 w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                </a>
+            </div>
+            <button id="menuButton" type="button" class="lg:hidden rounded-lg border border-gray-300 px-3 py-2 text-sm font-bold" aria-label="Buka menu">☰</button>
         </div>
-        <button id="menuButton" type="button" class="lg:hidden rounded-lg border px-3 py-2 text-sm font-bold" aria-label="Buka menu">☰</button>
-    </div>
-    <div id="mobileMenu" class="mobile-menu border-t bg-white lg:hidden">
-        <nav class="container-site grid gap-1 py-3 text-sm font-semibold">
-            <a class="py-2" href="#kategori">Kategori</a>
-            <a class="py-2" href="#produk">Produk Populer</a>
-            <a class="py-2" href="#sablon-manual">Sablon Manual</a>
-            <a class="py-2" href="#digital">Sablon Digital</a>
-            <a class="py-2" href="#tentang">Tentang Kami</a>
-        </nav>
-    </div>
-</header>
-
+        <div id="mobileMenu" class="mobile-menu border-t border-gray-200 bg-gray-100 lg:hidden">
+            <nav class="container-site grid gap-1 py-3 text-sm font-semibold">
+                <a class="py-2" href="#kategori">Kategori</a>
+                <a class="py-2" href="#produk">Produk Populer</a>
+                <a class="py-2" href="#sablon-manual">Sablon Manual</a>
+                <a class="py-2" href="#digital">Sablon Digital</a>
+                <a class="py-2" href="#tentang">Tentang Kami</a>
+            </nav>
+        </div>
+    </header>
 
     <main>
         <section class="container-site pt-5">
-            <div class="hero-bg relative min-h-[390px] overflow-hidden rounded-xl text-white shadow-soft md:min-h-[440px]">
-                <div class="relative z-10 flex min-h-[390px] max-w-xl flex-col justify-center px-6 py-12 md:min-h-[440px] md:px-12">
-                    <p class="mb-3 text-xs font-black uppercase tracking-[.25em] text-gray-300">Windofa Apparel</p>
-                    <h1 class="text-4xl font-black uppercase leading-[.98] md:text-6xl">Sablon Kaos<br><span class="text-gray-200">Custom Tepat</span><br>Sesuai Hati!</h1>
-                    <p class="mt-5 max-w-md text-sm leading-6 text-gray-200">Wujudkan ide dan identitas brand kamu melalui apparel custom dengan hasil berkualitas, proses mudah, dan harga bersahabat.</p>
-                    <div class="mt-7 flex flex-wrap gap-3">
-                        <a href="#produk" class="rounded-md bg-windofa px-6 py-3 text-xs font-black uppercase text-white shadow-lg hover:bg-gray-700">Lihat Produk</a>
-                        <a href="#kontak" class="rounded-md border border-white/70 px-6 py-3 text-xs font-black uppercase hover:bg-white hover:text-ink">Konsultasi</a>
-                    </div>
+            <div id="heroSlider" class="relative h-[240px] overflow-hidden rounded-xl bg-gray-200 sm:h-[340px] md:h-[440px]">
+                <div id="heroTrack" class="flex h-full transition-transform duration-300 ease-out">
+                    @foreach ($heroSlides as $slide)
+                        <div class="flex h-full w-full shrink-0 items-center justify-center bg-gray-100">
+                            <img
+                                src="{{ $slide['src'] }}"
+                                alt="{{ $slide['alt'] }}"
+                                class="h-full w-full object-contain"
+                            >
+                        </div>
+                    @endforeach
                 </div>
-                <div class="absolute bottom-5 right-5 hidden gap-2 md:flex">
-                    <span class="rounded bg-white/90 px-3 py-2 text-[10px] font-bold text-ink">CUSTOM</span>
-                    <span class="rounded bg-windofa px-3 py-2 text-[10px] font-bold">QUALITY</span>
+
+                <button
+                    id="prevSlide"
+                    type="button"
+                    aria-label="Slide sebelumnya"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
+                >
+                    &#8249;
+                </button>
+
+                <button
+                    id="nextSlide"
+                    type="button"
+                    aria-label="Slide berikutnya"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
+                >
+                    &#8250;
+                </button>
+
+                <div id="heroDots" class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
+                    @foreach ($heroSlides as $index => $slide)
+                        <button
+                            type="button"
+                            data-slide="{{ $index }}"
+                            aria-label="Ke slide {{ $index + 1 }}"
+                            class="hero-dot h-2.5 w-2.5 rounded-full transition-all {{ $index === 0 ? 'w-6 bg-gray-900' : 'bg-gray-500/70' }}"
+                        ></button>
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -169,11 +206,11 @@
             <h2 class="section-title text-center text-xl font-black uppercase">Kategori <span class="text-windofa">Pakaian Polos</span></h2>
             <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
                 @foreach ($categories as $category)
-                    <a href="#produk" class="group overflow-hidden rounded-xl bg-white shadow-soft transition hover:-translate-y-1">
-                        <img src="{{ $category[2] }}" alt="{{ $category[0] }}" class="category-card w-full bg-gray-100 transition duration-300 group-hover:scale-[1.02]">
+                    <a href="#produk" class="group overflow-hidden rounded-xl bg-gray-100 shadow-soft transition hover:-translate-y-1">
+                        <img src="{{ $category[2] }}" alt="{{ $category[0] }}" class="category-card w-full bg-gray-200 transition duration-300 group-hover:scale-[1.02]">
                         <div class="px-3 py-3 text-center">
                             <h3 class="text-sm font-black">{{ $category[0] }}</h3>
-                            <p class="mt-1 text-[9px] uppercase tracking-widest text-gray-400">{{ $category[1] }}</p>
+                            <p class="mt-1 text-[9px] uppercase tracking-widest text-gray-500">{{ $category[1] }}</p>
                         </div>
                     </a>
                 @endforeach
@@ -187,14 +224,14 @@
             </div>
             <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
                 @foreach ($products as $product)
-                    <article class="product-card overflow-hidden rounded-lg bg-white shadow-soft">
+                    <article class="product-card overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                         <div class="relative">
-                            <img src="{{ $product[3] }}" alt="{{ $product[0] }}" class="w-full bg-gray-100">
+                            <img src="{{ $product[3] }}" alt="{{ $product[0] }}" class="w-full bg-gray-200">
                             <span class="absolute left-2 top-2 rounded bg-windofa px-2 py-1 text-[8px] font-black uppercase text-white">Best seller</span>
                         </div>
                         <div class="p-3">
                             <h3 class="line-clamp-2 min-h-9 text-xs font-bold">{{ $product[0] }}</h3>
-                            <p class="mt-1 text-[10px] text-gray-400">{{ $product[1] }}</p>
+                            <p class="mt-1 text-[10px] text-gray-500">{{ $product[1] }}</p>
                             <div class="mt-3 flex items-center justify-between">
                                 <strong class="text-xs">{{ $product[2] }}</strong>
                                 <a href="#kontak" class="grid h-7 w-7 place-items-center rounded-full bg-windofa text-white">+</a>
@@ -205,12 +242,12 @@
             </div>
         </section>
 
-        <section id="sablon-manual" class="bg-gray-100 py-10">
+        <section id="sablon-manual" class="bg-gray-200 py-10">
             <div class="container-site">
                 <h2 class="section-title text-center text-xl font-black uppercase">Sablon <span class="text-windofa">Manual</span></h2>
                 <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     @foreach ($manual as $item)
-                        <article class="manual-card overflow-hidden rounded-lg bg-white shadow-soft">
+                        <article class="manual-card overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                             <div class="relative overflow-hidden bg-gradient-to-br {{ $item[4] }} to-black p-3 text-white">
                                 <img src="{{ $item[3] }}" alt="{{ $item[0] }}" class="w-full rounded object-cover opacity-80 mix-blend-luminosity">
                                 <div class="absolute inset-x-3 top-4 text-center drop-shadow-lg">
@@ -240,7 +277,7 @@
                 <h2 class="section-title text-center text-xl font-black uppercase">Sablon <span class="text-white">Digital</span></h2>
                 <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
                     @foreach ($digital as $item)
-                        <article class="overflow-hidden rounded-lg bg-white text-ink shadow-soft">
+                        <article class="overflow-hidden rounded-lg bg-gray-100 text-ink shadow-soft">
                             <img src="{{ $item[2] }}" alt="{{ $item[0] }}" class="aspect-[4/5] w-full object-cover">
                             <div class="p-3">
                                 <h3 class="text-xs font-bold">{{ $item[0] }}</h3>
@@ -261,21 +298,21 @@
         <section class="container-site py-10">
             <h2 class="section-title text-center text-xl font-black uppercase">Jasa <span class="text-windofa">Cetak</span></h2>
             <div class="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
-                <article class="overflow-hidden rounded-lg bg-white shadow-soft">
+                <article class="overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                     <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85" class="aspect-[5/4] w-full object-cover" alt="Jasa cetak DTF">
                     <div class="p-4">
                         <h3 class="text-sm font-black">Jasa Print Cetak DTF Meteran</h3>
                         <p class="mt-2 text-xs text-windofa">Mulai Rp 25.000</p>
                     </div>
                 </article>
-                <article class="overflow-hidden rounded-lg bg-white shadow-soft">
+                <article class="overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                     <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=85" class="aspect-[5/4] w-full object-cover" alt="Jasa cetak sticker">
                     <div class="p-4">
                         <h3 class="text-sm font-black">Jasa Print Cetak Sticker DTF</h3>
                         <p class="mt-2 text-xs text-windofa">Mulai Rp 160.000</p>
                     </div>
                 </article>
-                <article class="overflow-hidden rounded-lg bg-white shadow-soft">
+                <article class="overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                     <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85" class="aspect-[5/4] w-full object-cover" alt="Jasa bordir">
                     <div class="p-4">
                         <h3 class="text-sm font-black">Jasa Bordir</h3>
@@ -285,12 +322,12 @@
             </div>
         </section>
 
-        <section class="border-y border-gray-100 bg-gray-50 py-8">
+        <section class="border-y border-gray-200 bg-gray-100 py-8">
             <div class="container-site">
                 <h2 class="section-title text-center text-lg font-black uppercase">Our <span class="text-windofa">Clients</span></h2>
                 <div class="mt-7 grid grid-cols-3 items-center gap-4 text-center sm:grid-cols-6">
                     @foreach (['JNE','BCA','MNC','Gojek','BANK','INDUSTRI'] as $client)
-                        <div class="rounded bg-white px-2 py-4 text-sm font-black tracking-tight text-gray-400 shadow-sm">{{ $client }}</div>
+                        <div class="rounded bg-gray-200 px-2 py-4 text-sm font-black tracking-tight text-gray-500 shadow-sm">{{ $client }}</div>
                     @endforeach
                 </div>
             </div>
@@ -300,7 +337,7 @@
             <h2 class="section-title text-center text-xl font-black uppercase">Ulasan <span class="text-windofa">Pelanggan</span></h2>
             <div class="mt-8 grid gap-4 md:grid-cols-3">
                 @foreach ([['Pelayanan cepat dan hasil sablon rapi. Proses pemesanan juga mudah.','Andi Pratama'],['Kualitas bahan bagus, warna sesuai desain. Bakal order lagi untuk kebutuhan komunitas.','Dina Larasati'],['Timnya komunikatif dan pengerjaan sesuai estimasi. Recommended!','Rizky Maulana']] as $review)
-                    <blockquote class="rounded-lg border border-gray-100 bg-white p-5 shadow-soft">
+                    <blockquote class="rounded-lg border border-gray-200 bg-gray-100 p-5 shadow-soft">
                         <div class="text-sm tracking-widest text-windofa">★★★★★</div>
                         <p class="mt-3 text-sm leading-6 text-gray-600">“{{ $review[0] }}”</p>
                         <footer class="mt-4 text-xs font-black">{{ $review[1] }}</footer>
@@ -314,7 +351,7 @@
                 <h2 class="section-title text-center text-xl font-black uppercase">Kenapa <span class="text-windofa">Memilih Kami?</span></h2>
                 <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
                     @foreach ([['♧','Bahan Berkualitas','Material pilihan yang nyaman dan tahan lama.'],['▣','Harga Bersaing','Solusi produksi sesuai kebutuhan dan anggaran.'],['✦','Pengerjaan Rapi','Ditangani oleh tim berpengalaman.'],['✓','Tepat Waktu','Produksi terjadwal dan pengiriman terpantau.']] as $item)
-                        <div class="rounded-lg bg-white p-5 text-center shadow-sm">
+                        <div class="rounded-lg bg-gray-100 p-5 text-center shadow-sm">
                             <span class="text-3xl text-windofa">{{ $item[0] }}</span>
                             <h3 class="mt-3 text-xs font-black uppercase">{{ $item[1] }}</h3>
                             <p class="mt-2 text-[11px] leading-5 text-gray-500">{{ $item[2] }}</p>
@@ -389,14 +426,55 @@
         <div class="container-site mt-9 border-t border-white/10 pt-5 text-center text-[10px] text-gray-500">© {{ date('Y') }} Windofa Apparel. All rights reserved.</div>
     </footer>
 
-    <a href="https://wa.me/6281200000000" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-green-500 text-2xl text-white shadow-xl">            <svg class="h-8 w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                </svg></a>
+    <a href="https://wa.me/6281200000000" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-green-500 text-2xl text-white shadow-xl">
+        <svg class="h-8 w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+    </a>
+
     <script>
         const menuButton = document.getElementById('menuButton');
         const mobileMenu = document.getElementById('mobileMenu');
         menuButton?.addEventListener('click', () => mobileMenu.classList.toggle('open'));
         mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+        (function () {
+            const track = document.getElementById('heroTrack');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const dots = Array.from(document.querySelectorAll('#heroDots .hero-dot'));
+            if (!track || !prevBtn || !nextBtn || dots.length === 0) return;
+
+            let currentIndex = 0;
+            const totalSlides = dots.length;
+
+            function updateSlider(index) {
+                currentIndex = (index + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                dots.forEach((dot, i) => {
+                    if (i === currentIndex) {
+                        dot.classList.remove('bg-gray-500/70');
+                        dot.classList.add('w-6', 'bg-gray-900');
+                    } else {
+                        dot.classList.remove('w-6', 'bg-gray-900');
+                        dot.classList.add('bg-gray-500/70');
+                    }
+                });
+            }
+
+            prevBtn.addEventListener('click', () => updateSlider(currentIndex - 1));
+            nextBtn.addEventListener('click', () => updateSlider(currentIndex + 1));
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const target = Number(dot.dataset.slide);
+                    if (!Number.isNaN(target)) {
+                        updateSlider(target);
+                    }
+                });
+            });
+        })();
     </script>
 </body>
 </html>
