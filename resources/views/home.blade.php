@@ -60,7 +60,7 @@
         ];
    $categories = [
         ['Classic Regular', 'Kaos Polos', asset('images/ClassicRegular.png')],
-        ['Streetwear', 'Kaos Polos', asset('images/StreetWear.png')],
+        ['Streetwear', 'Kaos Polos', asset('images/Streetwear.png')],
         ['Smart Casual', 'Kaos Polos', asset('images/SmartCasual.png')],
     ];
         $products = [
