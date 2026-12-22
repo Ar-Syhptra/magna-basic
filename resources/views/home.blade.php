@@ -6,6 +6,9 @@
     <title>{{ config('app.name') }}</title>
     <meta name="description" content="Windofa Apparel melayani sablon kaos, custom apparel, sablon manual, sablon digital, dan jasa cetak.">
     <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -25,7 +28,7 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
-        body { font-family: Arial, Helvetica, sans-serif; }
+        body { font-family: 'Inter', sans-serif; }
         .container-site { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
         .section-title::after { content:""; display:block; width:34px; height:3px; margin:9px auto 0; background:#222222; border-radius:99px; }
         .hero-bg {
@@ -52,20 +55,19 @@
         $heroSlides = [
             ['src' => asset('images/halamanutama.png'), 'alt' => 'Slide 1 Magna Basic'],
             ['src' => asset('images/halamanutama2.png'), 'alt' => 'Slide 2 Kaos Polos'],
-            ['src' => asset('images/halamanutama.png'), 'alt' => 'Slide 3 Oversize'],
+            ['src' => asset('images/halamanutama3.png'), 'alt' => 'Slide 3 Oversize'],
+            ['src' => asset('images/halamanutama4.png'), 'alt' => 'Slide 3 Oversize'],
         ];
-        $categories = [
-            ['Regular T-Shirt','Kaos Polos','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85'],
-            ['Boxy T-Shirt','Kaos Polos','https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=85'],
-            ['Oversize T-Shirt','Kaos Polos','https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85'],
-            ['Polo Shirt','Kaos Polos','https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85'],
-        ];
+   $categories = [
+        ['Classic Regular', 'Kaos Polos', asset('images/ClassicRegular.png')],
+        ['Streetwear', 'Kaos Polos', asset('images/StreetWear.png')],
+        ['Smart Casual', 'Kaos Polos', asset('images/SmartCasual.png')],
+    ];
         $products = [
-            ['Kaos Polos Premium','Cotton combed 24s','Rp 37.000','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85'],
-            ['Kaos Custom Oversize','Cotton combed','Rp 28.000','https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=85'],
-            ['Jaket Varsity Custom','Bordir & sablon','Rp 150.000','https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85'],
-            ['Kaos Premium Basic','Cotton combed 30s','Rp 100.000','https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=85'],
-            ['Kaos Custom Printing','Full color print','Rp 45.000','https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=700&q=85'],
+            ['Kaos Polos Boxy Fit','Cotton Combed 24s','Rp 37.000',asset('images/Kaos Polos Boxy Fit Cotton Combed 24s.png')],
+            ['Kaos Polos Lengan Pendek','Cotton Combed 30s','Rp 28.000',asset('images/Kaos Polos Lengan Pendek Cotton Combed 30s.png')],
+            ['Kaos Polos Lengan Pendek','Cotton Combed 24s','Rp 150.000',asset('images/Kaos Polos Lengan Pendek Cotton Combed 24s.png')],
+            ['Kaos Polo Polos Lengan Pendek','Lacoste CVC','Rp 100.000',asset('images/Kaos Polo Polos Lengan Pendek Lacoste CVC.png')],
         ];
         $manual = [
             ['DISCHARGE','Jasa Sablon Kaos Discharge','Rp 14.000','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85','from-gray-900'],
@@ -84,6 +86,32 @@
             ['Sablon DTG','Rp 35.000','https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=85'],
         ];
         $swatches = ['swatch-1', 'swatch-2', 'swatch-3', 'swatch-4'];
+        $features = [
+    [
+        'icon_type' => 'svg',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-11 w-11 fill-current"><path d="M12,22q-1.82-0.23-3.63-0.99q-1.8-0.76-3.21-2.19t-2.29-3.6T2,10V9H3Q4.28,9 5.63,9.32T8.15,10.3q0.3-2.15 1.36-4.41T12,2q1.43,1.63 2.49,3.89t1.36,4.41q1.18-0.65 2.52-0.97Q19.73,9 21,9h1v1q0,3.05-0.88,5.23t-2.29,3.6t-3.2,2.19T12,22Zm-0.05-2.05q-0.28-4.15-2.46-6.28T4.05,11.05q0.28,4.28 2.54,6.38q2.26,2.1 5.36,2.52ZM12,13.6q0.38-0.55 0.91-1.14q0.54-0.59 1.04-1.01q-0.05-1.43-0.56-2.97T12,5.45q-0.88,1.48-1.39,3.03t-0.56,2.97q0.5,0.43 1.05,1.01T12,13.6Zm1.95,5.9q0.92-0.3 1.92-0.88t1.86-1.56t1.48-2.46t0.74-3.55q-2.35,0.35-4.13,1.56T13.1,15.7q0.3,0.8 0.51,1.75t0.34,2.05ZM12,13.6Zm1.95,5.9Zm-2,0.45ZM13.1,15.7ZM12,22Z"/></svg>',
+        'title' => 'Kualitas Bahan Unggulan',
+        'desc' => 'Material finishing premium dengan gramasi akurat yang nyaman dipakai seharian.',
+    ],
+    [
+         'icon_type' => 'svg',
+    'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-11 w-11 fill-current"><path d="M6,10.95L5,11.5q-0.35,0.2-0.75,0.1t-0.6-0.45l-2-3.5Q1.45,7.3 1.55,6.9T2,6.3L7.75,3H9.5Q9.73,3 9.86,3.14T10,3.5V4q0,0.82 0.59,1.41T12,6t1.41-0.59T14,4V3.5q0-0.23 0.14-0.36T14.5,3h1.75L22,6.3q0.35,0.2 0.45,0.6t-0.1,0.75l-2,3.5q-0.2,0.35-0.59,0.44Q19.38,11.68 19,11.48l-1-0.5V20q0,0.43-0.29,0.71T17,21H7q-0.42,0-0.71-0.29Q6,20.43 6,20V10.95ZM8,7.6V19h8V7.6l3.1,1.7l1.05-1.75l-4.3-2.5q-0.38,1.27-1.41,2.11T12,8T9.56,7.16Q8.53,6.32 8.15,5.05l-4.3,2.5L4.9,9.3L8,7.6Zm4,4.43Z"/></svg>',
+    'title' => 'Potongan Presisi',
+    'desc' => 'Jahitan rapi dengan ragam siluet modern yang menunjang penampilan harian.',
+    ],
+    [
+        'icon_type' => 'svg',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-11 w-11 fill-current"><path d="M11,19.43V12.58L5,9.1v6.85l6,3.48Zm2,0l6-3.48V9.1l-6,3.47v6.85Zm-2,2.3L4,17.7q-0.47-0.27-0.74-0.72Q3,16.52 3,15.98V8.02q0-0.55 0.26-1T4,6.3l7-4.03Q11.48,2 12,2q0.53,0 1,0.27L20,6.3q0.48,0.27 0.74,0.72t0.26,1v7.95q0,0.55-0.26,1T20,17.7l-7,4.03Q12.53,22 12,22t-1-0.27Zm5-13.2l1.93-1.1L12,4L10.05,5.13L16,8.52Zm-4,2.33l1.95-1.13L8.03,6.3L6.08,7.43L12,10.85Z"/></svg>',
+        'title' => 'Satuan & Grosir',
+        'desc' => 'Melayani pembelian satuan tanpa minimal order maupun partai besar.',
+    ],
+    [
+        'icon_type' => 'svg',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-11 w-11 fill-current"><path d="M4.88,19.13Q4,18.25 4,17H1.5l0.45-2H4.78q0.42-0.47 1-0.74T7,14t1.22,0.26q0.58,0.26 1,0.74H13.4l2.1-9H4.55l0.1-0.43Q4.8,4.88 5.34,4.44T6.6,4H18L17.08,8H20l3,4l-1,5H20q0,1.25-0.88,2.13T17,20t-2.13-0.88T14,17H10q0,1.25-0.88,2.13T7,20T4.88,19.13ZM15.93,13h4.82l0.1-0.53L19,10H16.63l-0.7,3ZM15.45,6.18L15.5,6l-2.1,9l0.05-0.18l0.85-3.65l1.15-5ZM0.5,13.33l0.5-2H6.5l-0.5,2H0.5Zm2-3.65l0.5-2H9.5L9,9.67H2.5ZM7,18q0.43,0 0.71-0.29Q8,17.43 8,17T7.71,16.29T7,16q-0.42,0-0.71,0.29T6,17t0.29,0.71T7,18Zm10,0q0.43,0 0.71-0.29Q18,17.43 18,17t-0.29-0.71T17,16t-0.71,0.29T16,17t0.29,0.71T17,18Z"/></svg>',
+        'title' => 'Pengiriman Cepat',
+        'desc' => 'Proses pengemasan sigap dan siap dikirim segera ke seluruh wilayah Indonesia.',
+    ],
+    ];
     @endphp
 
     <header class="sticky top-0 z-50 border-b border-gray-200 bg-gray-100/95 backdrop-blur">
@@ -168,61 +196,54 @@
             </div>
         </section>
 
-        <section class="mt-5 bg-cream">
-            <div class="container-site grid grid-cols-2 gap-4 py-6 md:grid-cols-4 md:gap-7">
-                @foreach ([['◇','Bahan Berkualitas','Material pilihan dan nyaman dipakai'],['✂','Harga Terjangkau','Harga kompetitif untuk semua kebutuhan'],['✓','Garansi Profesional','Dikerjakan dengan standar terbaik'],['▣','Pengerjaan Tepat Waktu','Proses produksi terencana']] as $feature)
-                    <div class="flex items-center gap-3 border-r border-gray-200 last:border-0">
-                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-windofa text-xl font-black text-windofa">{{ $feature[0] }}</span>
-                        <div>
-                            <h3 class="text-[11px] font-black uppercase">{{ $feature[1] }}</h3>
-                            <p class="mt-1 text-[10px] leading-4 text-gray-500">{{ $feature[2] }}</p>
-                        </div>
-                    </div>
-                @endforeach
+<section class="mt-12 bg-[#121212]">
+    <div class="container-site grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 md:grid-cols-4 md:gap-0">
+        @foreach ($features as $feature)
+            <div class="flex items-start gap-4 md:border-r md:border-white/20 md:px-6 md:first:pl-0 md:last:border-0 md:last:pr-0">
+                <span class="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center text-white">
+                    @if ($feature['icon_type'] === 'svg')
+                        {!! $feature['icon'] !!}
+                    @else
+                        <span class="text-3xl leading-none">{{ $feature['icon'] }}</span>
+                    @endif
+                </span>
+                <div class="flex-1">
+                    <h3 class="text-sm font-bold text-white">{{ $feature['title'] }}</h3>
+                    <p class="mt-1.5 text-justify text-xs leading-relaxed text-gray-300">{{ $feature['desc'] }}</p>
+                </div>
             </div>
-        </section>
+        @endforeach
+    </div>
+</section>
 
-        <section class="container-site py-8">
-            <div class="promo-bg relative flex min-h-[210px] items-center justify-between overflow-hidden rounded-lg px-6 py-7 text-white shadow-soft md:px-12">
-                <div class="relative z-10 max-w-sm">
-                    <p class="text-xs font-bold uppercase tracking-widest text-gray-300">Special offer</p>
-                    <h2 class="mt-2 text-3xl font-black uppercase leading-tight md:text-4xl">Beli banyak<br>lebih hemat!</h2>
-                    <p class="mt-1 text-sm font-bold uppercase text-gray-300">Diskon hingga <span class="text-4xl text-white">30%</span></p>
-                    <a href="#kontak" class="mt-4 inline-block rounded bg-windofa px-5 py-2 text-[10px] font-black uppercase">Klaim penawaran</a>
-                </div>
-                <div class="hidden items-end gap-2 pr-8 md:flex">
-                    @foreach ($swatches as $swatch)
-                        <div class="{{ $swatch }} h-32 w-20 rounded-t-[45%] border border-white/10 shadow-xl"></div>
-                    @endforeach
-                </div>
-                <div class="relative z-10 max-w-[170px] text-right">
-                    <span class="text-4xl">🚚</span>
-                    <h3 class="mt-2 text-lg font-black uppercase leading-tight">Pengiriman<br>seluruh Indonesia</h3>
-                </div>
-            </div>
-        </section>
 
-        <section id="kategori" class="container-site py-8">
-            <h2 class="section-title text-center text-xl font-black uppercase">Kategori <span class="text-windofa">Pakaian Polos</span></h2>
-            <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-                @foreach ($categories as $category)
-                    <a href="#produk" class="group overflow-hidden rounded-xl bg-gray-100 shadow-soft transition hover:-translate-y-1">
-                        <img src="{{ $category[2] }}" alt="{{ $category[0] }}" class="category-card w-full bg-gray-200 transition duration-300 group-hover:scale-[1.02]">
-                        <div class="px-3 py-3 text-center">
-                            <h3 class="text-sm font-black">{{ $category[0] }}</h3>
-                            <p class="mt-1 text-[9px] uppercase tracking-widest text-gray-500">{{ $category[1] }}</p>
-                        </div>
-                    </a>
-                @endforeach
-            </div>
-        </section>
+<section id="kategori" class="container-site py-12">
+    <h2 class="section-title text-center text-xl font-black uppercase">
+        KOLEKSI <span class="text-windofa">KAMI</span>
+    </h2>
+    <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+        @foreach ($categories as $category)
+            <a href="#produk" class="group overflow-hidden rounded-xl bg-gray-100 shadow-soft transition hover:-translate-y-1">
+                <img
+                    src="{{ $category[2] }}"
+                    alt="{{ $category[0] }}"
+                    class="category-card aspect-square w-full bg-gray-200 object-cover transition duration-300 group-hover:scale-[1.02]"
+                >
+                <div class="px-3 py-3 text-center">
+                    <h3 class="text-sm font-black">{{ $category[0] }}</h3>
+                    <p class="mt-1 text-[9px] uppercase tracking-widest text-gray-500">{{ $category[1] }}</p>
+                </div>
+            </a>
+        @endforeach
+    </div>
+</section>
 
         <section id="produk" class="container-site py-10">
             <div class="flex items-end justify-between">
                 <h2 class="section-title text-xl font-black uppercase">Produk <span class="text-windofa">Populer</span></h2>
                 <a href="#kontak" class="text-[10px] font-bold uppercase text-gray-500 hover:text-windofa">Lihat semua →</a>
             </div>
-            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                 @foreach ($products as $product)
                     <article class="product-card overflow-hidden rounded-lg bg-gray-100 shadow-soft">
                         <div class="relative">
@@ -242,7 +263,7 @@
             </div>
         </section>
 
-        <section id="sablon-manual" class="bg-gray-200 py-10">
+        <!-- <section id="sablon-manual" class="bg-gray-200 py-10">
             <div class="container-site">
                 <h2 class="section-title text-center text-xl font-black uppercase">Sablon <span class="text-windofa">Manual</span></h2>
                 <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -320,23 +341,90 @@
                     </div>
                 </article>
             </div>
-        </section>
+        </section> -->
 
-        <section class="border-y border-gray-200 bg-gray-100 py-8">
-            <div class="container-site">
-                <h2 class="section-title text-center text-lg font-black uppercase">Our <span class="text-windofa">Clients</span></h2>
-                <div class="mt-7 grid grid-cols-3 items-center gap-4 text-center sm:grid-cols-6">
-                    @foreach (['JNE','BCA','MNC','Gojek','BANK','INDUSTRI'] as $client)
-                        <div class="rounded bg-gray-200 px-2 py-4 text-sm font-black tracking-tight text-gray-500 shadow-sm">{{ $client }}</div>
-                    @endforeach
-                </div>
+<section class="border-y border-gray-200 bg-gray-100 py-10">
+    <div class="container-site">
+        <div class="mx-auto max-w-4xl space-y-6 text-gray-700">
+            <h2 class="text-center text-xl font-black uppercase tracking-tight text-gray-900">
+                Pilihan Tepat Supplier Kaos Polos untuk <span class="text-windofa">Bisnis Anda</span>
+            </h2>
+            <p class="text-justify text-sm leading-relaxed">
+                Memilih supplier pakaian yang tepat merupakan langkah penting dalam mengembangkan bisnis. MAGNA BASIC menyediakan berbagai pilihan pakaian polos berkualitas dengan harga kompetitif untuk membantu kebutuhan reseller, pemilik brand clothing, distro, maupun pelaku usaha yang ingin memulai atau mengembangkan bisnis pakaian.
+            </p>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Kaos Polos Tanpa Label Merek untuk Brand Anda
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Ingin membangun brand pakaian sendiri? MAGNA BASIC menyediakan produk tanpa label merek (No Label) yang memberikan keleluasaan bagi Anda untuk mengembangkan identitas brand sendiri. Tersedia berbagai pilihan bahan, warna, ukuran, dan model yang dapat disesuaikan dengan kebutuhan bisnis Anda.
+                </p>
             </div>
-        </section>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Pembelian Satuan, Grosir, hingga Partai Besar
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Tidak perlu membeli dalam jumlah besar untuk mendapatkan pakaian berkualitas. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar. Anda dapat menentukan jumlah pembelian sesuai kebutuhan dan anggaran, baik untuk penggunaan pribadi maupun kebutuhan usaha.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Pilihan Bahan Berkualitas Sesuai Kebutuhan Anda
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Setiap orang memiliki preferensi bahan pakaian yang berbeda. MAGNA BASIC menghadirkan pilihan Cotton Combed 30s, 24s, dan 20s dengan karakteristik ketebalan yang beragam, serta Lacoste CVC untuk koleksi polo shirt. Temukan bahan yang sesuai dengan kenyamanan, gaya, dan kebutuhan Anda.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Pilihan Model Kaos Polos untuk Berbagai Gaya
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Tampil sederhana bukan berarti membosankan. Temukan beragam koleksi pakaian polos mulai dari regular fit, boxy, oversize, kaos lengan panjang, polo shirt, hingga kaos anak. Setiap model menawarkan karakter potongan yang berbeda untuk menunjang penampilan sesuai gaya Anda.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Pakaian Polos Nyaman untuk Aktivitas Sehari-hari
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Pakaian polos merupakan pilihan praktis yang mudah dipadukan untuk berbagai kesempatan. Koleksi MAGNA BASIC hadir untuk memenuhi kebutuhan pakaian pria, wanita, dan anak dengan desain minimalis yang cocok digunakan saat bekerja, kuliah, bersantai, maupun beraktivitas sehari-hari.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-base font-bold text-gray-900">
+                    Solusi Pakaian untuk Komunitas, Perusahaan, dan Berbagai Acara
+                </h3>
+                <p class="text-justify text-sm leading-relaxed">
+                    Membutuhkan pakaian dalam jumlah banyak untuk seragam kerja, komunitas, kegiatan organisasi, atau acara tertentu? MAGNA BASIC siap membantu Anda menentukan pilihan model, bahan, warna, dan ukuran sesuai kebutuhan serta anggaran. Konsultasikan kebutuhan pemesanan Anda bersama kami sebelum melakukan pembelian.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
 
         <section class="container-site py-10">
             <h2 class="section-title text-center text-xl font-black uppercase">Ulasan <span class="text-windofa">Pelanggan</span></h2>
             <div class="mt-8 grid gap-4 md:grid-cols-3">
-                @foreach ([['Pelayanan cepat dan hasil sablon rapi. Proses pemesanan juga mudah.','Andi Pratama'],['Kualitas bahan bagus, warna sesuai desain. Bakal order lagi untuk kebutuhan komunitas.','Dina Larasati'],['Timnya komunikatif dan pengerjaan sesuai estimasi. Recommended!','Rizky Maulana']] as $review)
+                @foreach ([
+                ['Kaosnya enak dipake, adem. Buat harian nyaman banget.','Raka Pratama'],
+                ['Boxynya pas di badan, nggak terlalu pendek juga. Suka cuttingannya.','Fajar'],
+                ['Adminnya ramah, nanya ukuran juga dibantu. Makasih ya!','Dimas Saputra'],
+                ['Yang 20s bahannya tebel, jahitannya rapi. Sesuai sama yang aku cari.','Dewi'],
+                 ['Suka karena nggak ada label merek. Pas buat kebutuhan usaha aku.','Maya'],
+                  ['Lengan panjangnya pas, nggak bikin gerah. Bahannya oke.','Reza Mahendra'],
+                   ['Harganya masuk akal buat kualitas segini. Bisa beli satuan juga.','Intan Permata'],
+                    ['Packing rapi, admin cepat balas chat. Puas sih sama pelayanannya.','Yusuf'],
+                     ['Polonya bagus, kerahnya rapi. Enak buat ngantor.','Arif Hidayat'], ['Oversizenya nyaman banget. Jatuhnya bagus pas dipake.','Bagas'], ['Ordernya nggak ribet, pilihan warna juga banyak. Mantap!','Rizky Aditya'], ['Kaos anaknya lembut, anakku nyaman pakainya. Warnanya juga bagus.','Nadia Putri']
+                ] as $review)
                     <blockquote class="rounded-lg border border-gray-200 bg-gray-100 p-5 shadow-soft">
                         <div class="text-sm tracking-widest text-windofa">★★★★★</div>
                         <p class="mt-3 text-sm leading-6 text-gray-600">“{{ $review[0] }}”</p>
