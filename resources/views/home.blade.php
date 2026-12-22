@@ -367,7 +367,7 @@
                     Pembelian Satuan, Grosir, hingga Partai Besar
                 </h3>
                 <p class="text-justify text-sm leading-relaxed">
-                    Tidak perlu membeli dalam jumlah besar untuk mendapatkan pakaian berkualitas. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar. Anda dapat menentukan jumlah pembelian sesuai kebutuhan dan anggaran, baik untuk penggunaan pribadi maupun kebutuhan usaha.
+                Kualitas pakaian terbaik kini dapat Anda miliki tanpa harus membeli dalam jumlah besar.  Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar. Anda dapat menentukan jumlah pembelian sesuai kebutuhan dan anggaran, baik untuk penggunaan pribadi maupun kebutuhan usaha.
                 </p>
             </div>
 
