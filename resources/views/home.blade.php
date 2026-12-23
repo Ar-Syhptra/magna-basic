@@ -52,12 +52,28 @@
 </head>
 <body class="bg-gray-100 text-ink antialiased">
     @php
-        $heroSlides = [
-            ['src' => asset('images/halamanutama.png'), 'alt' => 'Slide 1 Magna Basic'],
-            ['src' => asset('images/halamanutama2.png'), 'alt' => 'Slide 2 Kaos Polos'],
-            ['src' => asset('images/halamanutama3.png'), 'alt' => 'Slide 3 Oversize'],
-            ['src' => asset('images/halamanutama4.png'), 'alt' => 'Slide 3 Oversize'],
-        ];
+$heroSlides = [
+    [
+        'desktop_src' => asset('images/halamanutama.png'),
+        'mobile_src'  => asset('images/halamanutama-mobile.png'),
+        'alt'         => 'Slide 1 Magna Basic',
+    ],
+    [
+        'desktop_src' => asset('images/halamanutama2.png'),
+        'mobile_src'  => asset('images/halamanutama2-mobile.png'),
+        'alt'         => 'Slide 2 Kaos Polos',
+    ],
+    [
+        'desktop_src' => asset('images/halamanutama3.png'),
+        'mobile_src'  => asset('images/halamanutama3-mobile.png'),
+        'alt'         => 'Slide 3 Oversize',
+    ],
+    [
+        'desktop_src' => asset('images/halamanutama4.png'),
+        'mobile_src'  => asset('images/halamanutama4-mobile.png'),
+        'alt'         => 'Slide 4 Koleksi',
+    ],
+];
    $categories = [
         ['Classic Regular', 'Kaos Polos', asset('images/ClassicRegular.png')],
         ['Streetwear', 'Kaos Polos', asset('images/Streetwear.png')],
@@ -114,6 +130,7 @@
     ];
     @endphp
 
+    <!-- navbar -->
     <header class="sticky top-0 z-50 border-b border-gray-200 bg-gray-100/95 backdrop-blur">
         <div class="container-site flex h-[68px] items-center justify-between gap-5">
             <a href="#" class="flex w-28 shrink-0 items-center overflow-visible">
@@ -141,60 +158,70 @@
         </div>
         <div id="mobileMenu" class="mobile-menu border-t border-gray-200 bg-gray-100 lg:hidden">
             <nav class="container-site grid gap-1 py-3 text-sm font-semibold">
-                <a class="py-2" href="#kategori">Kategori</a>
-                <a class="py-2" href="#produk">Produk Populer</a>
-                <a class="py-2" href="#sablon-manual">Sablon Manual</a>
-                <a class="py-2" href="#digital">Sablon Digital</a>
+                <a class="py-2" href="#kategori">Classic Regular</a>
+                <a class="py-2" href="#produk">Streetwear</a>
+                <a class="py-2" href="#sablon-manual">Smart Casual</a>
+                <a class="py-2" href="#digital">Populer</a>
                 <a class="py-2" href="#tentang">Tentang Kami</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="container-site pt-5">
-            <div id="heroSlider" class="relative h-[240px] overflow-hidden rounded-xl bg-gray-200 sm:h-[340px] md:h-[440px]">
-                <div id="heroTrack" class="flex h-full transition-transform duration-300 ease-out">
-                    @foreach ($heroSlides as $slide)
-                        <div class="flex h-full w-full shrink-0 items-center justify-center bg-gray-100">
-                            <img
-                                src="{{ $slide['src'] }}"
-                                alt="{{ $slide['alt'] }}"
-                                class="h-full w-full object-contain"
-                            >
-                        </div>
-                    @endforeach
+
+<!-- hero image -->
+<section class="container-site pt-5">
+    <div id="heroSlider" class="relative h-[520px] overflow-hidden rounded-xl bg-gray-200 sm:h-[380px] md:h-[440px]">
+        <div id="heroTrack" class="flex h-full transition-transform duration-300 ease-out">
+            @foreach ($heroSlides as $slide)
+                <div class="relative flex h-full w-full shrink-0 items-center justify-center overflow-hidden bg-gray-100">
+                    {{-- Gambar portrait khusus mobile (< md) --}}
+                    <img
+                        src="{{ $slide['mobile_src'] }}"
+                        alt="{{ $slide['alt'] }}"
+                        class="block h-full w-full object-contain md:hidden"
+                    >
+
+                    {{-- Gambar landscape khusus tablet/desktop (>= md) --}}
+                    <img
+                        src="{{ $slide['desktop_src'] }}"
+                        alt="{{ $slide['alt'] }}"
+                        class="hidden h-full w-full object-contain md:block"
+                    >
                 </div>
+            @endforeach
+        </div>
 
+        <button
+            id="prevSlide"
+            type="button"
+            aria-label="Slide sebelumnya"
+            class="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
+        >
+            &#8249;
+        </button>
+
+        <button
+            id="nextSlide"
+            type="button"
+            aria-label="Slide berikutnya"
+            class="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
+        >
+            &#8250;
+        </button>
+
+        <div id="heroDots" class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+            @foreach ($heroSlides as $index => $slide)
                 <button
-                    id="prevSlide"
                     type="button"
-                    aria-label="Slide sebelumnya"
-                    class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
-                >
-                    &#8249;
-                </button>
-
-                <button
-                    id="nextSlide"
-                    type="button"
-                    aria-label="Slide berikutnya"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-gray-100/90 px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-200"
-                >
-                    &#8250;
-                </button>
-
-                <div id="heroDots" class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-                    @foreach ($heroSlides as $index => $slide)
-                        <button
-                            type="button"
-                            data-slide="{{ $index }}"
-                            aria-label="Ke slide {{ $index + 1 }}"
-                            class="hero-dot h-2.5 w-2.5 rounded-full transition-all {{ $index === 0 ? 'w-6 bg-gray-900' : 'bg-gray-500/70' }}"
-                        ></button>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+                    data-slide="{{ $index }}"
+                    aria-label="Ke slide {{ $index + 1 }}"
+                    class="hero-dot h-2.5 w-2.5 rounded-full transition-all {{ $index === 0 ? 'w-6 bg-gray-900' : 'bg-gray-500/70' }}"
+                ></button>
+            @endforeach
+        </div>
+    </div>
+</section>
 
 <section class="mt-12 bg-[#121212]">
     <div class="container-site grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 md:grid-cols-4 md:gap-0">
