@@ -476,23 +476,32 @@ $heroSlides = [
             </div>
         </section>
 
-        <section id="tentang" class="container-site grid gap-7 py-12 md:grid-cols-2 md:items-center">
-            <div>
-                <p class="text-xs font-black uppercase tracking-widest text-windofa">Who we are</p>
-                <h2 class="mt-2 text-2xl font-black uppercase">Tentang <span class="text-windofa">Kami</span></h2>
-                <p class="mt-4 text-sm leading-7 text-gray-600">Windofa Apparel hadir sebagai partner kebutuhan custom apparel dan printing. Kami membantu personal, komunitas, maupun bisnis mewujudkan produk dengan desain sendiri dan kualitas yang dapat diandalkan.</p>
-                <ul class="mt-4 space-y-2 text-xs font-semibold text-gray-600">
-                    <li>✓ Pilihan bahan dan layanan beragam</li>
-                    <li>✓ Bisa konsultasi kebutuhan produksi</li>
-                    <li>✓ Mendukung pesanan personal maupun partai</li>
-                </ul>
-                <a href="#kontak" class="mt-6 inline-block rounded bg-windofa px-5 py-3 text-[10px] font-black uppercase text-white">Hubungi kami</a>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=85" alt="Produksi apparel" class="h-56 w-full rounded-lg object-cover">
-                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85" alt="Proses produksi" class="mt-8 h-56 w-full rounded-lg object-cover">
-            </div>
-        </section>
+        <!-- identitas kami -->
+<section id="tentang" class="container-site py-10">
+    <div class="mx-auto max-w-3xl">
+        <h2 class="text-center text-2xl font-black uppercase tracking-tight text-gray-900">
+            IDENTITAS KAMI
+        </h2>
+
+        <div class="mx-auto mt-8 max-w-2xl">
+            <img
+                src="{{ asset('images/identitasicon.png') }}"
+                alt="Identitas dan layanan MAGNA BASIC"
+                class="w-full rounded-lg object-contain shadow-sm"
+            >
+        </div>
+
+        <div class="mx-auto mt-6 max-w-2xl space-y-5 text-sm leading-relaxed text-gray-700">
+            <p class="text-justify">
+                MAGNA BASIC merupakan penyedia pakaian polos yang menjadikan kaos polos sebagai produk utama. Kami mengutamakan kualitas bahan, kenyamanan, ketepatan potongan, dan harga terbaik untuk setiap pelanggan. Kami hadir untuk memenuhi kebutuhan pakaian sehari-hari sekaligus menjadi mitra bagi reseller, pemilik brand clothing, distro, toko pakaian, komunitas, perusahaan, serta berbagai pelaku usaha di Indonesia.
+            </p>
+            <p class="text-justify">
+                Seluruh produk kami tersedia tanpa label merek (No Label) untuk memberikan keleluasaan kepada pelanggan dalam memenuhi kebutuhan pribadi maupun mengembangkan bisnis. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar dengan jangkauan pengiriman ke seluruh Indonesia. Sebagai bentuk tanggung jawab dan komitmen terhadap kepuasan pelanggan, kami menyediakan garansi penukaran produk apabila terjadi kesalahan pengiriman dari pihak kami.
+            </p>
+        </div>
+    </div>
+</section>
+
     </main>
 
     <footer id="kontak" class="bg-[#101318] py-10 text-white">
