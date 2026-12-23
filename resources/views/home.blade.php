@@ -141,10 +141,10 @@
         </div>
         <div id="mobileMenu" class="mobile-menu border-t border-gray-200 bg-gray-100 lg:hidden">
             <nav class="container-site grid gap-1 py-3 text-sm font-semibold">
-                <a class="py-2" href="#kategori">Kategori</a>
-                <a class="py-2" href="#produk">Produk Populer</a>
-                <a class="py-2" href="#sablon-manual">Sablon Manual</a>
-                <a class="py-2" href="#digital">Sablon Digital</a>
+                <a class="py-2" href="#kategori">Classic Regular</a>
+                <a class="py-2" href="#produk">Streetwear</a>
+                <a class="py-2" href="#sablon-manual">Smart Casual</a>
+                <a class="py-2" href="#digital">Populer</a>
                 <a class="py-2" href="#tentang">Tentang Kami</a>
             </nav>
         </div>
