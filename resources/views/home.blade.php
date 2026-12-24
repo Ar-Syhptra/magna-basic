@@ -488,7 +488,7 @@ $heroSlides = [
             <img
                 src="{{ asset('images/identitasicon.png') }}"
                 alt="Identitas dan layanan MAGNA BASIC"
-                class="w-full rounded-lg object-contain shadow-sm"
+                class="w-full object-contain"
             >
         </div>
 
