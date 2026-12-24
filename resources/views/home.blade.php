@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name') }}</title>
-    <meta name="description" content="Windofa Apparel melayani sablon kaos, custom apparel, sablon manual, sablon digital, dan jasa cetak.">
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
+<meta name="description" content="MAGNA BASIC supplier kaos polos No Label (Cotton Combed 20s, 24s, 30s & Lacoste CVC). Model regular, boxy, oversize, hingga polo. Melayani pembelian satuan hingga partai besar.">    <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -265,30 +264,31 @@ $heroSlides = [
     </div>
 </section>
 
-        <section id="produk" class="container-site py-10">
-            <div class="flex items-end justify-between">
-                <h2 class="section-title text-xl font-black uppercase">Produk <span class="text-windofa">Populer</span></h2>
-                <a href="#kontak" class="text-[10px] font-bold uppercase text-gray-500 hover:text-windofa">Lihat semua →</a>
-            </div>
-            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                @foreach ($products as $product)
-                    <article class="product-card overflow-hidden rounded-lg bg-gray-100 shadow-soft">
-                        <div class="relative">
-                            <img src="{{ $product[3] }}" alt="{{ $product[0] }}" class="w-full bg-gray-200">
-                            <span class="absolute left-2 top-2 rounded bg-windofa px-2 py-1 text-[8px] font-black uppercase text-white">Best seller</span>
-                        </div>
-                        <div class="p-3">
-                            <h3 class="line-clamp-2 min-h-9 text-xs font-bold">{{ $product[0] }}</h3>
-                            <p class="mt-1 text-[10px] text-gray-500">{{ $product[1] }}</p>
-                            <div class="mt-3 flex items-center justify-between">
-                                <strong class="text-xs">{{ $product[2] }}</strong>
-                                <a href="#kontak" class="grid h-7 w-7 place-items-center rounded-full bg-windofa text-white">+</a>
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </section>
+    <!-- produk populer -->
+<section id="produk" class="container-site py-10">
+    <div class="flex items-end justify-between">
+        <h2 class="section-title text-xl font-black uppercase">Produk <span class="text-windofa">Populer</span></h2>
+        <a href="#kontak" class="text-[10px] font-bold uppercase text-gray-500 hover:text-windofa">Lihat semua →</a>
+    </div>
+    <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        @foreach ($products as $product)
+            <article class="product-card overflow-hidden rounded-lg bg-gray-100 shadow-soft">
+                <div class="relative">
+                    <img src="{{ $product[3] }}" alt="{{ $product[0] }}" class="w-full bg-gray-200">
+                    <span class="absolute left-2 top-2 rounded bg-windofa px-2 py-1 text-[8px] font-black uppercase text-white">Best seller</span>
+                </div>
+                <div class="p-3">
+                    <h3 class="line-clamp-2 min-h-9 text-xs font-bold">{{ $product[0] }}</h3>
+                    <p class="mt-1 text-[10px] text-gray-500">{{ $product[1] }}</p>
+                    <div class="mt-3 flex items-center justify-between">
+                        <strong class="text-xs">{{ $product[2] }}</strong>
+                        <a href="#kontak" class="grid h-7 w-7 place-items-center rounded-full bg-windofa text-white">+</a>
+                    </div>
+                </div>
+            </article>
+        @endforeach
+    </div>
+</section>
 
         <!-- <section id="sablon-manual" class="bg-gray-200 py-10">
             <div class="container-site">
@@ -370,9 +370,10 @@ $heroSlides = [
             </div>
         </section> -->
 
+        <!-- seo web -->
 <section class="border-y border-gray-200 bg-gray-100 py-10">
     <div class="container-site">
-        <div class="mx-auto max-w-4xl space-y-6 text-gray-700">
+        <div class="space-y-6 text-gray-700">
             <h2 class="text-center text-xl font-black uppercase tracking-tight text-gray-900">
                 Pilihan Tepat Supplier Kaos Polos untuk <span class="text-windofa">Bisnis Anda</span>
             </h2>
@@ -394,7 +395,7 @@ $heroSlides = [
                     Pembelian Satuan, Grosir, hingga Partai Besar
                 </h3>
                 <p class="text-justify text-sm leading-relaxed">
-                Kualitas pakaian terbaik kini dapat Anda miliki tanpa harus membeli dalam jumlah besar.  Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar. Anda dapat menentukan jumlah pembelian sesuai kebutuhan dan anggaran, baik untuk penggunaan pribadi maupun kebutuhan usaha.
+                    Kualitas pakaian terbaik kini dapat Anda miliki tanpa harus membeli dalam jumlah besar. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar. Anda dapat menentukan jumlah pembelian sesuai kebutuhan dan anggaran, baik untuk penggunaan pribadi maupun kebutuhan usaha.
                 </p>
             </div>
 
@@ -439,7 +440,7 @@ $heroSlides = [
 
 
         <section class="container-site py-10">
-            <h2 class="section-title text-center text-xl font-black uppercase">Ulasan <span class="text-windofa">Pelanggan</span></h2>
+            <h2 class="section-title text-center text-xl font-black uppercase">Penilaian <span class="text-windofa">Pelanggan</span></h2>
             <div class="mt-8 grid gap-4 md:grid-cols-3">
                 @foreach ([
                 ['Kaosnya enak dipake, adem. Buat harian nyaman banget.','Raka Pratama'],
@@ -496,7 +497,7 @@ $heroSlides = [
                 MAGNA BASIC merupakan penyedia pakaian polos yang menjadikan kaos polos sebagai produk utama. Kami mengutamakan kualitas bahan, kenyamanan, ketepatan potongan, dan harga terbaik untuk setiap pelanggan. Kami hadir untuk memenuhi kebutuhan pakaian sehari-hari sekaligus menjadi mitra bagi reseller, pemilik brand clothing, distro, toko pakaian, komunitas, perusahaan, serta berbagai pelaku usaha di Indonesia.
             </p>
             <p class="text-justify">
-                Seluruh produk kami tersedia tanpa label merek (No Label) untuk memberikan keleluasaan kepada pelanggan dalam memenuhi kebutuhan pribadi maupun mengembangkan bisnis. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar dengan jangkauan pengiriman ke seluruh Indonesia. Sebagai bentuk tanggung jawab dan komitmen terhadap kepuasan pelanggan, kami menyediakan garansi penukaran produk apabila terjadi kesalahan pengiriman dari pihak kami.
+                Seluruh produk kami tersedia tanpa label merek (No Label) untuk memberikan keleluasaan kepada pelanggan dalam memenuhi kebutuhan pribadi maupun mengembangkan bisnis. Kami melayani pembelian satuan tanpa minimal order, grosir, hingga partai besar dengan jangkauan pengiriman ke seluruh Indonesia. Sebagai bentuk tanggung jawab dan komitmen terhadap kepuasan pelanggan, kami menyediakan garansi penukaran produk apabila produk yang dikirim tidak sesuai.
             </p>
         </div>
     </div>
