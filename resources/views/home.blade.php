@@ -479,12 +479,12 @@ $heroSlides = [
 
         <!-- identitas kami -->
 <section id="tentang" class="container-site py-10">
-    <div class="mx-auto max-w-3xl">
+    <div>
         <h2 class="text-center text-2xl font-black uppercase tracking-tight text-gray-900">
             IDENTITAS KAMI
         </h2>
 
-        <div class="mx-auto mt-8 max-w-2xl">
+        <div class="mt-8">
             <img
                 src="{{ asset('images/identitasicon.png') }}"
                 alt="Identitas dan layanan MAGNA BASIC"
@@ -492,7 +492,7 @@ $heroSlides = [
             >
         </div>
 
-        <div class="mx-auto mt-6 max-w-2xl space-y-5 text-sm leading-relaxed text-gray-700">
+        <div class="mt-6 space-y-5 text-sm leading-relaxed text-gray-700">
             <p class="text-justify">
                 MAGNA BASIC merupakan penyedia pakaian polos yang menjadikan kaos polos sebagai produk utama. Kami mengutamakan kualitas bahan, kenyamanan, ketepatan potongan, dan harga terbaik untuk setiap pelanggan. Kami hadir untuk memenuhi kebutuhan pakaian sehari-hari sekaligus menjadi mitra bagi reseller, pemilik brand clothing, distro, toko pakaian, komunitas, perusahaan, serta berbagai pelaku usaha di Indonesia.
             </p>
@@ -502,6 +502,7 @@ $heroSlides = [
         </div>
     </div>
 </section>
+
 
     </main>
 
