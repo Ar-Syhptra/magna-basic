@@ -492,7 +492,7 @@ $heroSlides = [
             >
         </div>
 
-        <div class="mt-6 space-y-5 text-sm leading-relaxed text-gray-700">
+        <div class="mt-6 space-y-5 text-md leading-relaxed text-gray-700">
             <p class="text-justify">
                 MAGNA BASIC merupakan penyedia pakaian polos yang menjadikan kaos polos sebagai produk utama. Kami mengutamakan kualitas bahan, kenyamanan, ketepatan potongan, dan harga terbaik untuk setiap pelanggan. Kami hadir untuk memenuhi kebutuhan pakaian sehari-hari sekaligus menjadi mitra bagi reseller, pemilik brand clothing, distro, toko pakaian, komunitas, perusahaan, serta berbagai pelaku usaha di Indonesia.
             </p>
