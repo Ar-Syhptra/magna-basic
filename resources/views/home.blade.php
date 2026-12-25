@@ -127,6 +127,28 @@ $heroSlides = [
         'desc' => 'Proses pengemasan sigap dan siap dikirim segera ke seluruh wilayah Indonesia.',
     ],
     ];
+    $whyChooseUs = [
+        [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M9.68,13.7l0.88-2.85L8.25,9H11.1L12,6.2L12.9,9h2.85l-2.32,1.85L14.3,13.7L12,11.93L9.68,13.7ZM6,23V15.28q-0.95-1.05-1.47-2.4Q4,11.52 4,10Q4,6.65 6.33,4.32T12,2t5.68,2.32T20,10q0,1.52-0.52,2.88T18,15.28V23l-6-2L6,23Zm10.25-8.75Q18,12.5 18,10T16.25,5.75T12,4T7.75,5.75T6,10t1.75,4.25T12,16t4.25-1.75ZM8,20.02L12,19l4,1.02v-3.1q-0.88,0.5-1.89,0.79T12,18T9.89,17.71Q8.88,17.43 8,16.93v3.1Zm4-1.55Z"/></svg>',
+            'Kualitas Produk Unggulan',
+            'Standar kualitas tinggi untuk setiap produk.',
+        ],
+        [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M18.93,16.08L17.5,14.65l2-2.65L15,6H8.85l-2-2H15q0.48,0 0.9,0.21T16.6,4.8L22,12l-3.07,4.07ZM4,18H15.2L4,6.8V18Zm16.5,5.3l-3.97-3.98q-0.25,0.32-0.6,0.5T15.15,20H4q-0.82,0-1.41-0.59T2,18V6Q2,5.72 2.06,5.49T2.25,5.05L0.7,3.5L2.1,2.1L21.9,21.9l-1.4,1.4ZM14.18,10.33ZM9.6,12.4Z"/></svg>',
+            'Tanpa Label Merek',
+            'Fleksibel untuk segala kebutuhan.',
+        ],
+        [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M7,20L2,15l5-5l1.4,1.42L5.83,14H13v2H5.83L8.4,18.58L7,20Zm10-6l-1.4-1.43L18.18,10H11V8h7.18L15.6,5.43L17,4l5,5l-5,5Z"/></svg>',
+            'Tanpa Minimum Order',
+            'Pembelian satuan hingga partai besar.',
+        ],
+        [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M11,21.95q-1.9-0.2-3.54-1.04T4.61,18.74T2.7,15.68T2,12Q2,9.73 2.91,7.8T5.4,4.5H3v-2H9v6H7V5.77Q5.63,6.88 4.81,8.49T4,12q0,3.07 2.01,5.31T11,19.93v2.02ZM10.58,16.6L6.35,12.35l1.4-1.4l2.83,2.82L16.25,8.1l1.4,1.42L10.58,16.6ZM15,21.5v-6h2v2.73q1.38-1.13 2.19-2.73T20,12q0-3.08-2.01-5.31T13,4.07V2.05q3.8,0.38 6.4,3.2Q22,8.07 22,12q0,2.27-0.91,4.2T18.6,19.5H21v2H15Z"/></svg>',
+            'Garansi Penukaran Produk',
+            'Jaminan penukaran produk jika tidak sesuai.',
+        ],
+    ];
     @endphp
 
     <!-- navbar -->
@@ -222,6 +244,7 @@ $heroSlides = [
     </div>
 </section>
 
+<!-- features -->
 <section class="mt-12 bg-[#121212]">
     <div class="container-site grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 md:grid-cols-4 md:gap-0">
         @foreach ($features as $feature)
@@ -462,20 +485,25 @@ $heroSlides = [
             </div>
         </section>
 
-        <section class="bg-cream py-10">
-            <div class="container-site">
-                <h2 class="section-title text-center text-xl font-black uppercase">Kenapa <span class="text-windofa">Memilih Kami?</span></h2>
-                <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-                    @foreach ([['♧','Bahan Berkualitas','Material pilihan yang nyaman dan tahan lama.'],['▣','Harga Bersaing','Solusi produksi sesuai kebutuhan dan anggaran.'],['✦','Pengerjaan Rapi','Ditangani oleh tim berpengalaman.'],['✓','Tepat Waktu','Produksi terjadwal dan pengiriman terpantau.']] as $item)
-                        <div class="rounded-lg bg-gray-100 p-5 text-center shadow-sm">
-                            <span class="text-3xl text-windofa">{{ $item[0] }}</span>
-                            <h3 class="mt-3 text-xs font-black uppercase">{{ $item[1] }}</h3>
-                            <p class="mt-2 text-[11px] leading-5 text-gray-500">{{ $item[2] }}</p>
-                        </div>
-                    @endforeach
+        <!-- kenapa memilih kami -->
+ <section class="bg-cream py-10">
+    <div class="container-site">
+        <h2 class="section-title text-center text-xl font-black uppercase">
+            Kenapa <span class="text-windofa">Memilih Kami?</span>
+        </h2>
+        <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+            @foreach ($whyChooseUs as $item)
+                <div class="rounded-lg bg-gray-100 p-5 text-center shadow-sm">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center text-windofa">
+                        {!! $item[0] !!}
+                    </div>
+                    <h3 class="mt-3 text-xs font-black uppercase">{{ $item[1] }}</h3>
+                    <p class="mt-2 text-[11px] leading-5 text-gray-500">{{ $item[2] }}</p>
                 </div>
-            </div>
-        </section>
+            @endforeach
+        </div>
+    </div>
+</section>
 
         <!-- identitas kami -->
 <section id="tentang" class="container-site py-10">
