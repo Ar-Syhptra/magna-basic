@@ -47,6 +47,85 @@
         .nav-link:hover { color:#222222; }
         .mobile-menu { display:none; }
         .mobile-menu.open { display:block; }
+        /* Transisi halus saat elemen muncul ketika di-scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+    will-change: opacity, transform;
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover kartu produk & kategori terasa lebih hidup */
+.product-card,
+.category-card-wrap {
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(17, 19, 24, .12);
+}
+.product-card img {
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Animasi garis bawah menu navbar */
+.nav-link {
+    position: relative;
+    transition: color .25s ease;
+}
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #222222;
+    border-radius: 99px;
+    transition: width .25s ease;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Animasi buka-tutup menu mobile agar tidak muncul tiba-tiba */
+.mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .3s ease, opacity .25s ease;
+}
+.mobile-menu > nav {
+    overflow: hidden;
+}
+.mobile-menu.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+/* Transisi hero slider yang lebih halus */
+#heroTrack {
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Efek klik membal lembut pada tombol */
+button,
+a[class*="rounded-full"],
+a[class*="rounded"] {
+    transition: transform .2s ease, background-color .2s ease, opacity .2s ease;
+}
+button:active,
+a[class*="rounded-full"]:active {
+    transform: scale(.96);
+}
+
     </style>
 </head>
 <body class="bg-gray-100 text-ink antialiased">
@@ -191,7 +270,7 @@ $heroSlides = [
     <main>
 
 <!-- hero image -->
-<section class="container-site pt-5">
+<section class="container-site pt-5 reveal">
     <div id="heroSlider" class="relative h-[520px] overflow-hidden rounded-xl bg-gray-200 sm:h-[380px] md:h-[440px]">
         <div id="heroTrack" class="flex h-full transition-transform duration-300 ease-out">
             @foreach ($heroSlides as $slide)
@@ -245,7 +324,7 @@ $heroSlides = [
 </section>
 
 <!-- features -->
-<section class="mt-12 bg-[#121212]">
+<section class="mt-12 bg-[#121212] reveal">
     <div class="container-site grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 md:grid-cols-4 md:gap-0">
         @foreach ($features as $feature)
             <div class="flex items-start gap-4 md:border-r md:border-white/20 md:px-6 md:first:pl-0 md:last:border-0 md:last:pr-0">
@@ -266,7 +345,7 @@ $heroSlides = [
 </section>
 
 
-<section id="kategori" class="container-site py-12">
+<section id="kategori" class="container-site py-12 reveal">
     <h2 class="section-title text-center text-xl font-black uppercase">
         KOLEKSI <span class="text-windofa">KAMI</span>
     </h2>
@@ -288,7 +367,7 @@ $heroSlides = [
 </section>
 
     <!-- produk populer -->
-<section id="produk" class="container-site py-10">
+<section id="produk" class="container-site py-10 reveal">
     <div class="flex items-end justify-between">
         <h2 class="section-title text-xl font-black uppercase">Produk <span class="text-windofa">Populer</span></h2>
         <a href="#kontak" class="text-[10px] font-bold uppercase text-gray-500 hover:text-windofa">Lihat semua →</a>
@@ -394,7 +473,7 @@ $heroSlides = [
         </section> -->
 
         <!-- seo web -->
-<section class="border-y border-gray-200 bg-gray-100 py-10">
+<section class="border-y border-gray-200 bg-gray-100 py-10 reveal">
     <div class="container-site">
         <div class="space-y-6 text-gray-700">
             <h2 class="text-center text-xl font-black uppercase tracking-tight text-gray-900">
@@ -462,7 +541,7 @@ $heroSlides = [
 </section>
 
 
-        <section class="container-site py-10">
+        <section class="container-site py-10 reveal">
             <h2 class="section-title text-center text-xl font-black uppercase">Penilaian <span class="text-windofa">Pelanggan</span></h2>
             <div class="mt-8 grid gap-4 md:grid-cols-3">
                 @foreach ([
@@ -486,7 +565,7 @@ $heroSlides = [
         </section>
 
         <!-- kenapa memilih kami -->
- <section class="bg-cream py-10">
+ <section class="bg-cream py-10 reveal">
     <div class="container-site">
         <h2 class="section-title text-center text-xl font-black uppercase">
             Kenapa <span class="text-windofa">Memilih Kami?</span>
@@ -506,7 +585,7 @@ $heroSlides = [
 </section>
 
         <!-- identitas kami -->
-<section id="tentang" class="container-site py-10">
+<section id="tentang" class="container-site py-10 reveal">
     <div>
         <h2 class="text-center text-2xl font-black uppercase tracking-tight text-gray-900">
             IDENTITAS KAMI
@@ -534,7 +613,7 @@ $heroSlides = [
 
     </main>
 
-    <footer id="kontak" class="bg-[#101318] py-10 text-white">
+    <footer id="kontak" class="bg-[#101318] py-10 text-white reveal">
         <div class="container-site grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
                 <a href="#" class="flex items-center gap-2">
@@ -586,49 +665,114 @@ $heroSlides = [
         </svg>
     </a>
 
-    <script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Mobile Menu Toggle
         const menuButton = document.getElementById('menuButton');
         const mobileMenu = document.getElementById('mobileMenu');
-        menuButton?.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-        mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+                menuButton.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuButton.textContent = '☰';
+                });
+            });
+        }
 
-        (function () {
-            const track = document.getElementById('heroTrack');
-            const prevBtn = document.getElementById('prevSlide');
-            const nextBtn = document.getElementById('nextSlide');
-            const dots = Array.from(document.querySelectorAll('#heroDots .hero-dot'));
-            if (!track || !prevBtn || !nextBtn || dots.length === 0) return;
+        // 2. Hero Slider (Auto-play + Hover Pause + Mobile Swipe)
+        const track = document.getElementById('heroTrack');
+        const slider = document.getElementById('heroSlider');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dots = document.querySelectorAll('.hero-dot');
 
-            let currentIndex = 0;
+        if (track && dots.length > 0) {
+            let currentSlide = 0;
             const totalSlides = dots.length;
+            let autoSlideTimer;
+            let touchStartX = 0;
 
-            function updateSlider(index) {
-                currentIndex = (index + totalSlides) % totalSlides;
-                track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
+            const updateSlider = (index) => {
+                currentSlide = (index + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
                 dots.forEach((dot, i) => {
-                    if (i === currentIndex) {
-                        dot.classList.remove('bg-gray-500/70');
+                    if (i === currentSlide) {
                         dot.classList.add('w-6', 'bg-gray-900');
+                        dot.classList.remove('bg-gray-500/70');
                     } else {
                         dot.classList.remove('w-6', 'bg-gray-900');
                         dot.classList.add('bg-gray-500/70');
                     }
                 });
-            }
+            };
 
-            prevBtn.addEventListener('click', () => updateSlider(currentIndex - 1));
-            nextBtn.addEventListener('click', () => updateSlider(currentIndex + 1));
+            const startAutoSlide = () => {
+                stopAutoSlide();
+                autoSlideTimer = setInterval(() => updateSlider(currentSlide + 1), 4500);
+            };
 
-            dots.forEach((dot) => {
+            const stopAutoSlide = () => {
+                if (autoSlideTimer) clearInterval(autoSlideTimer);
+            };
+
+            prevBtn?.addEventListener('click', () => {
+                updateSlider(currentSlide - 1);
+                startAutoSlide();
+            });
+
+            nextBtn?.addEventListener('click', () => {
+                updateSlider(currentSlide + 1);
+                startAutoSlide();
+            });
+
+            dots.forEach(dot => {
                 dot.addEventListener('click', () => {
-                    const target = Number(dot.dataset.slide);
-                    if (!Number.isNaN(target)) {
-                        updateSlider(target);
-                    }
+                    updateSlider(Number(dot.dataset.slide));
+                    startAutoSlide();
                 });
             });
-        })();
-    </script>
+
+            slider?.addEventListener('mouseenter', stopAutoSlide);
+            slider?.addEventListener('mouseleave', startAutoSlide);
+
+            slider?.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAutoSlide();
+            }, { passive: true });
+
+            slider?.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 45) {
+                    updateSlider(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                }
+                startAutoSlide();
+            }, { passive: true });
+
+            startAutoSlide();
+        }
+
+        // 3. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && revealElements.length > 0) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => observer.observe(el));
+        } else {
+            revealElements.forEach(el => el.classList.add('is-visible'));
+        }
+    });
+</script>
+
 </body>
 </html>
