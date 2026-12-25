@@ -162,10 +162,10 @@ $heroSlides = [
                 />
             </a>
             <nav class="hidden lg:flex items-center gap-5 text-[12px] font-bold">
-                <a class="nav-link" href="#produk">Classic Regular</a>
-                <a class="nav-link" href="#produk">Streetwear</a>
-                <a class="nav-link" href="#sablon-manual">Smart Casual</a>
-                <a class="nav-link" href="#digital">Populer</a>
+                <a class="nav-link" href="#kategori">Classic Regular</a>
+                <a class="nav-link" href="#kategori">Streetwear</a>
+                <a class="nav-link" href="#kategori">Smart Casual</a>
+                <a class="nav-link" href="#produk">Populer</a>
                 <a class="nav-link" href="#tentang">Tentang Kami</a>
             </nav>
             <div class="hidden md:flex items-center gap-3 text-xs">
